@@ -1,0 +1,25 @@
+IG cute fonts - 免費開源款 (4)
+
+Huninn-Regular.ttf
+  顯示名稱：Huninn / 粉圓
+  來源：https://github.com/google/fonts/tree/main/ofl/huninn
+  授權：SIL Open Font License 1.1
+  授權檔：licenses/Huninn-OFL.txt
+
+GenSenRounded2TW-R.otf
+  顯示名稱：源泉圓體 月版 Regular（台灣字形）
+  來源：https://github.com/ButTaiwan/gensen-font/tree/master/otf/TW
+  授權：SIL Open Font License 1.1
+  授權檔：licenses/GenSenRounded-OFL.txt
+
+ChenYuluoyan-2.0-Thin.ttf
+  顯示名稱：辰宇落雁體 Thin 2.0
+  來源：https://github.com/Chenyu-otf/chenyuluoyan_thin
+  授權：SIL Open Font License 1.1
+  授權檔：licenses/ChenYuluoyan-OFL.txt
+
+UoqMunThenKhung-Regular.otf
+  顯示名稱：宇文天穹 Regular
+  來源：https://github.com/MoonlitOwen/ThenKhung
+  授權：SIL Open Font License 1.1
+  授權檔：licenses/UoqMunThenKhung-license.md

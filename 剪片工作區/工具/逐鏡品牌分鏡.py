@@ -25,11 +25,16 @@ def brandify(im):
     g=ImageOps.autocontrast(g,cutoff=1)
     return Image.merge('RGB',[g.point(lut[i*256:(i+1)*256]) for i in range(3)])
 
+import numpy as np, cv2
 def put_char(im,box):
-    x0,y0,x1,y1=box; d=ImageDraw.Draw(im)
-    d.rounded_rectangle(box,24,fill=PINK)
+    x0,y0,x1,y1=[int(v) for v in box]
+    a=np.array(im); m=np.zeros(a.shape[:2],np.uint8); m[max(0,y0):y1,max(0,x0):x1]=255
+    a=cv2.inpaint(a,m,9,cv2.INPAINT_TELEA)
+    # soften inpaint with blurred surround
+    reg=a[max(0,y0):y1,max(0,x0):x1]; a[max(0,y0):y1,max(0,x0):x1]=cv2.GaussianBlur(reg,(0,0),6)
+    im.paste(Image.fromarray(a))
     w,h=x1-x0,y1-y0; s=min(w,h); c=CHAR.resize((s,s),Image.LANCZOS)
-    im.paste(c,(x0+(w-s)//2,y0+(h-s)//2),c)
+    im.paste(c,(x0+(w-s)//2,y1-s),c)
 
 def mask(im,box):
     ImageDraw.Draw(im).rounded_rectangle(box,8,fill=PINK)
@@ -57,7 +62,7 @@ for n,v in spec.items():
             while d.textlength(cc,font=F(13,'M'))>W-4: cc=cc[:-1]
             d.text((x+2,y+H+6),cc,font=F(13,'M'),fill=DEEP)
         B.save(fn,quality=88)
-    board(brand,f'20261205-{n}｜品牌版分鏡（逐鏡對應原片 {len(shots)} 鏡）',f'/home/claude/v/out/{n}_brand_v4.jpg')
+    board(brand,f'20261205-{n}｜品牌版分鏡（逐鏡對應原片 {len(shots)} 鏡）',f'/home/claude/v/out/{n}_brand_v5.jpg')
     # side by side check sheet
     pairs=[]
     for (o,r,tg,c),(b,_,_,_) in zip(orig,brand):
